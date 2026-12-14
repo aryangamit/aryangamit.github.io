@@ -21,7 +21,7 @@
   --accent:#60a5fa;--accent-2:#a78bfa;--mono:"JetBrains Mono",monospace;--serif:"Instrument Serif",Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;width:100%;max-width:100%;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px;width:100%;max-width:100%;overflow-x:hidden}
 body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
 a,button{touch-action:manipulation}
 a{color:inherit}
@@ -29,7 +29,6 @@ section{padding:96px 7%;position:relative;width:100%}
 h2{font-size:clamp(1.85rem,4vw,2.75rem);letter-spacing:-1px;margin-bottom:10px;font-weight:800}
 .sub{color:var(--muted);margin-bottom:36px;font-size:1rem;max-width:560px}
 
-/* Prevent Grid/Flex Children From Blowing Out Mobile Width */
 .hero-grid > div,.bento-card,.contact-grid > *,.card,.edu,.box{min-width:0}
 
 .grain{position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -44,71 +43,82 @@ h2{font-size:clamp(1.85rem,4vw,2.75rem);letter-spacing:-1px;margin-bottom:10px;f
 .bg-grid{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 80%)}
 #hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.92}
 
-/* Hero */
-.hero{background:linear-gradient(180deg,#0a0f1f 0%,#080b14 100%);color:#fff;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding-top:92px}
-
-/* Floating Liquid Glass Navbar */
-.nav-shell{position:fixed;top:12px;left:0;right:0;z-index:150;display:flex;justify-content:center;padding:0 4%;pointer-events:none}
+/* Full-Width Classic Navbar */
 .navbar{
-  pointer-events:auto;position:relative;width:min(1200px,100%);
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:8px 12px 8px 18px;border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,rgba(12,17,32,.8) 50%,rgba(96,165,250,.08) 100%);
-  border:1px solid rgba(255,255,255,.18);
-  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.22);
-  transition:width .45s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease;
+  position:fixed;top:0;left:0;right:0;z-index:150;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 7%;
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease,padding .3s ease;
 }
-.navbar.solid{width:min(1080px,100%);background:rgba(10,15,28,.92);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.25)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.4px;white-space:nowrap}
-.logo i{width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(135deg,#f8fafc,#60a5fa 60%,#a78bfa);color:#080b14;border-radius:10px;font-style:normal;font-weight:900;box-shadow:0 4px 14px rgba(96,165,250,.38);flex-shrink:0}
-
-.nav-desktop{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-end}
-
-/* Clean Liquid Glass Nav Links + Sliding Pill */
-.links{
-  position:relative;display:flex;align-items:center;gap:4px;
-  padding:4px;border-radius:999px;margin:0 auto;
-  background:rgba(8,12,24,.62);
-  border:1px solid rgba(255,255,255,.1);
+.navbar.solid{
+  padding:14px 7%;
+  background:rgba(8,11,20,.82);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border-bottom-color:rgba(255,255,255,.09);
 }
-.nav-indicator{
-  position:absolute;top:4px;bottom:4px;left:0;width:0;
-  border-radius:999px;pointer-events:none;z-index:0;
-  background:linear-gradient(135deg,rgba(96,165,250,.24),rgba(167,139,250,.2));
-  border:1px solid rgba(255,255,255,.24);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.38);
-  transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1);
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.4px;white-space:nowrap}
+.logo i{width:32px;height:32px;display:grid;place-items:center;background:linear-gradient(135deg,#f8fafc,#60a5fa 60%,#a78bfa);color:#080b14;border-radius:10px;font-style:normal;font-weight:900;box-shadow:0 4px 16px rgba(96,165,250,.35);flex-shrink:0}
+
+.nav-desktop{display:flex;align-items:center;gap:24px}
+.links{display:flex;gap:26px}
+.links a{color:#94a3b8;text-decoration:none;font-size:.92rem;font-weight:500;padding:4px 0;position:relative;transition:color .2s ease;white-space:nowrap}
+.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
+.links a:hover,.links a.active{color:#fff}
+.links a:hover::after,.links a.active::after{width:100%}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+.search-bar-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  min-width:170px;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:#94a3b8;font-family:inherit;font-size:.86rem;font-weight:500;
+  cursor:pointer;transition:all .22s ease;
 }
-.links a{
-  position:relative;z-index:1;
-  padding:7px 16px;border-radius:999px;
-  text-decoration:none;font-size:.88rem;font-weight:600;
-  color:#94a3b8;transition:color .2s ease;white-space:nowrap;
+.search-bar-btn svg{width:15px;height:15px;color:var(--accent);flex-shrink:0;transition:transform .2s ease}
+.search-bar-btn:hover{border-color:var(--border-glow);background:rgba(96,165,250,.1);color:#fff;box-shadow:0 0 0 3px rgba(96,165,250,.12)}
+.search-bar-btn:hover svg{transform:scale(1.08)}
+
+.pill{
+  position:relative;overflow:hidden;padding:10px 22px;border:1px solid rgba(255,255,255,.22);border-radius:40px;
+  background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(96,165,250,.08) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.38),0 8px 24px rgba(0,0,0,.35);
+  color:#fff;text-decoration:none;font-size:.88rem;font-weight:600;white-space:nowrap;
+  transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-.links a:hover,.links a.active{color:#ffffff}
+.pill:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,rgba(96,165,250,.22),rgba(167,139,250,.18));
+  border-color:rgba(96,165,250,.6);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 28px rgba(96,165,250,.25);
+}
 
-.nav-actions{display:flex;align-items:center;gap:10px}
-.search-bar-btn{display:inline-flex;align-items:center;gap:8px;min-width:130px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#94a3b8;font-family:inherit;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .2s ease}
-.search-bar-btn svg{width:14px;height:14px;color:var(--accent);flex-shrink:0}
-.search-bar-btn:hover{border-color:var(--border-glow);background:rgba(96,165,250,.12);color:#fff}
+.mobile-controls{display:none;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:all .2s ease}
+.icon-btn:hover,.icon-btn:active{border-color:var(--border-glow);background:rgba(96,165,250,.14);color:var(--accent)}
+.icon-btn svg{width:20px;height:20px}
 
-.pill{position:relative;overflow:hidden;padding:9px 18px;border:1px solid rgba(255,255,255,.24);border-radius:40px;background:linear-gradient(135deg,rgba(96,165,250,.22),rgba(167,139,250,.18));box-shadow:inset 0 1px 1px rgba(255,255,255,.42);color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;white-space:nowrap;transition:all .25s ease}
-.pill:hover{transform:translateY(-1px);background:linear-gradient(135deg,rgba(96,165,250,.36),rgba(167,139,250,.3));border-color:rgba(96,165,250,.65)}
-
-.mobile-controls{display:none;align-items:center;gap:8px}
-.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;transition:all .2s ease}
-.icon-btn:hover,.icon-btn:active{border-color:var(--border-glow);background:rgba(96,165,250,.18);color:var(--accent)}
-.icon-btn svg{width:18px;height:18px}
-
-.mobile-menu{display:none;position:fixed;top:74px;left:4%;right:4%;z-index:140;padding:16px;border-radius:24px;background:rgba(12,17,32,.96);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 24px 52px rgba(0,0,0,.72);flex-direction:column;gap:4px;opacity:0;transform:translateY(-12px) scale(.97);pointer-events:none;transition:all .25s ease}
+.mobile-menu{display:none;position:fixed;top:74px;left:5%;right:5%;z-index:140;padding:18px;border-radius:22px;background:rgba(12,17,32,.96);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 24px 48px rgba(0,0,0,.65);flex-direction:column;gap:6px;opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .mobile-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.mobile-menu a{padding:12px 16px;border-radius:14px;text-decoration:none;font-weight:600;font-size:.95rem;color:#cbd5e1;transition:background .2s ease,color .2s ease}
-.mobile-menu a:hover,.mobile-menu a.active{background:rgba(96,165,250,.16);color:#fff}
-.mobile-menu .pill{text-align:center;margin-top:8px;padding:12px 18px}
+.mobile-menu a{padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:500;color:#cbd5e1;transition:background .2s ease,color .2s ease}
+.mobile-menu a:hover,.mobile-menu a.active{background:rgba(96,165,250,.14);color:#fff}
+.mobile-menu .pill{text-align:center;margin-top:8px}
 
-/* Hero Content */
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding:20px 7% 0;flex-grow:1}
+/* Hero */
+.hero{
+  background:
+    radial-gradient(circle at 76% 32%,rgba(59,130,246,.22) 0%,transparent 48%),
+    radial-gradient(circle at 22% 72%,rgba(139,92,246,.18) 0%,transparent 45%),
+    linear-gradient(180deg,#0a0f1f 0%,#080b14 100%);
+  color:#fff;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;padding-top:86px;
+}
+
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:36px;padding:24px 7% 0;flex-grow:1}
 .tag{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid rgba(96,165,250,.35);border-radius:30px;font-size:.82rem;font-weight:600;margin-bottom:20px;color:#e0f2fe;background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(167,139,250,.1));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tag::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:shimmer 4.5s ease-in-out infinite}
 @keyframes shimmer{0%{left:-100%}40%,100%{left:150%}}
@@ -281,8 +291,8 @@ footer{background:#05070e;color:var(--muted);padding:42px 7% 26px;border-top:1px
 
 /* Mobile Portrait & Landscape Phones */
 @media(max-width:860px){
-  .hero{padding-top:78px}
-  .hero-grid{grid-template-columns:1fr;text-align:center;padding-top:12px;gap:22px}
+  .hero{padding-top:76px}
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding-top:14px;gap:22px}
   .intro{margin:14px auto 0}.hero-actions{justify-content:center}
   .photo{justify-self:center;width:100%}.photo img{max-height:330px}
   .glass-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:14px 0 22px}
@@ -292,9 +302,11 @@ footer{background:#05070e;color:var(--muted);padding:42px 7% 26px;border-top:1px
 /* Small & Standard Phones (320px - 600px) */
 @media(max-width:600px){
   section{padding:56px 5%}
-  .navbar{padding:8px 10px 8px 14px}
-  .logo{font-size:.96rem;gap:8px}
-  .logo i{width:28px;height:28px;font-size:.9rem}
+  .navbar{padding:14px 5%}
+  .navbar.solid{padding:12px 5%}
+  .mobile-menu{top:72px}
+  .logo{font-size:1.02rem;gap:9px}
+  .logo i{width:29px;height:29px;font-size:.92rem}
   .hero-grid{padding:10px 5% 0;gap:18px}
   .tag{margin-bottom:14px;font-size:.78rem;padding:6px 14px}
   .hero h1{font-size:clamp(2.05rem,8.5vw,2.75rem);letter-spacing:-1px}
@@ -365,40 +377,35 @@ footer{background:#05070e;color:var(--muted);padding:42px 7% 26px;border-top:1px
 <div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- Floating Liquid Glass Navbar -->
-<div class="nav-shell">
-  <nav class="navbar" id="nav">
-    <a href="#home" class="logo"><i>A</i> Aryan Gamit</a>
+<nav class="navbar" id="nav">
+  <a href="#home" class="logo"><i>A</i> Aryan Gamit</a>
 
-    <div class="nav-desktop">
-      <div class="links" id="navLinks">
-        <span class="nav-indicator" id="navIndicator"></span>
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="nav-actions">
-        <button type="button" class="search-bar-btn" id="cmdOpenBtn" aria-label="Search portfolio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Search...</span>
-        </button>
-        <a href="resume.pdf" download="Aryan-Gamit-Resume.pdf" class="pill magnetic">Resume</a>
-      </div>
+  <div class="nav-desktop">
+    <div class="links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </div>
-
-    <div class="mobile-controls">
-      <button type="button" class="icon-btn" id="cmdOpenMobile" aria-label="Search portfolio">
+    <div class="nav-actions">
+      <button type="button" class="search-bar-btn" id="cmdOpenBtn" aria-label="Search portfolio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search...</span>
       </button>
-      <button class="icon-btn" id="menuBtn" aria-label="Toggle Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      <a href="resume.pdf" download="Aryan-Gamit-Resume.pdf" class="pill magnetic">Download Resume</a>
     </div>
-  </nav>
-</div>
+  </div>
+
+  <div class="mobile-controls">
+    <button type="button" class="icon-btn" id="cmdOpenMobile" aria-label="Search portfolio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="icon-btn" id="menuBtn" aria-label="Toggle Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#home" class="active">Home</a>
@@ -613,8 +620,6 @@ footer{background:#05070e;color:var(--muted);padding:42px 7% 26px;border-top:1px
 <script>
 const links = document.querySelectorAll(".links a");
 const mobileLinks = document.querySelectorAll(".mobile-menu a:not(.pill)");
-const navLinksBox = document.getElementById("navLinks");
-const navIndicator = document.getElementById("navIndicator");
 const nav = document.getElementById("nav");
 const progress = document.getElementById("scrollProgress");
 const copyBtn = document.getElementById("copyEmail");
@@ -631,26 +636,6 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
 }
-
-/* Clean Sliding Liquid Glass Pill Indicator */
-let activeNavIdx = 0;
-function moveNavIndicator(targetEl) {
-  if (!targetEl || !navIndicator) return;
-  navIndicator.style.width = targetEl.offsetWidth + "px";
-  navIndicator.style.transform = `translateX(${targetEl.offsetLeft}px)`;
-}
-links.forEach((a, i) => {
-  a.addEventListener("mouseenter", () => moveNavIndicator(a));
-  a.addEventListener("click", () => { activeNavIdx = i; moveNavIndicator(a); });
-});
-if (navLinksBox) {
-  navLinksBox.addEventListener("mouseleave", () => moveNavIndicator(links[activeNavIdx]));
-}
-window.addEventListener("resize", () => moveNavIndicator(links[activeNavIdx]));
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => moveNavIndicator(links[activeNavIdx]));
-}
-moveNavIndicator(links[0]);
 
 /* Three.js 3D Midnight Liquid Glass Hero */
 (function initHero3D() {
@@ -741,12 +726,8 @@ addEventListener("scroll", () => {
   progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
   let curIdx = 0;
   sectionIds.forEach((id, idx) => { const el = document.getElementById(id); if (el && scrollY >= el.offsetTop - 160) curIdx = idx; });
-  if (curIdx !== activeNavIdx) {
-    activeNavIdx = curIdx;
-    links.forEach((l, i) => l.classList.toggle("active", i === curIdx));
-    mobileLinks.forEach((l, i) => l.classList.toggle("active", i === curIdx));
-    moveNavIndicator(links[curIdx]);
-  }
+  links.forEach((l, i) => l.classList.toggle("active", i === curIdx));
+  mobileLinks.forEach((l, i) => l.classList.toggle("active", i === curIdx));
   nav.classList.toggle("solid", scrollY > 40);
   backTopBtn.classList.toggle("visible", scrollY > 500);
 });
